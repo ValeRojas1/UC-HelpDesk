@@ -13,19 +13,18 @@ return new class extends Migration
     {
         Schema::create('tickets', function (Blueprint $table) {
             $table->id();
-            $table->string('title'); // Título del problema (ej: "No imprime la Epson")
-            $table->text('description'); // Detalle completo
-            $table->enum('status', ['open', 'in_progress', 'closed'])->default('open'); // Estado
-            $table->enum('priority', ['low', 'medium', 'high'])->default('low'); // Prioridad
+            $table->string('title');
+            $table->text('description');
+            // Usamos los enums en inglés como estaban originalmente
+            $table->enum('status', ['open', 'in_progress', 'closed'])->default('open');
+            $table->enum('priority', ['low', 'medium', 'high'])->default('low');
+            
+            // AÑADIDO: La columna location como string obligatorio
+            $table->string('location'); 
 
-            // CLAVES FORÁNEAS (Relaciones)
-            // 1. Quién creó el ticket (usuario empleado)
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-
-            // 2. A quién se le asignó (usuario técnico) - Puede ser nulo al inicio
             $table->foreignId('assigned_to')->nullable()->constrained('users')->onDelete('set null');
-
-            $table->timestamps(); // Crea 'created_at' y 'updated_at' automáticos
+            $table->timestamps();
         });
     }
 

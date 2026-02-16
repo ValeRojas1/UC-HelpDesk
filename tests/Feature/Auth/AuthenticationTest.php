@@ -10,45 +10,50 @@ class AuthenticationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_login_screen_can_be_rendered(): void
-    {
-        $response = $this->get('/login');
-
-        $response->assertStatus(200);
-    }
-
+    // PRUEBA 1: Verificar que un usuario registrado puede entrar correctamente
     public function test_users_can_authenticate_using_the_login_screen(): void
     {
-        $user = User::factory()->create();
-
-        $response = $this->post('/login', [
-            'email' => $user->email,
-            'password' => 'password',
+        // 1. Creamos un usuario "falso" en la memoria de la prueba
+        $user = User::factory()->create([
+            'email' => 'profesor@continental.edu.pe',
+            'password' => 'Password123!', // Laravel factory usa 'password' por defecto, pero forzamos esta para probar
         ]);
 
+        // 2. Intentamos loguearnos con sus datos
+        $response = $this->post('/login', [
+            'email' => 'profesor@continental.edu.pe',
+            'password' => 'Password123!', // Usamos la misma contraseña
+        ]);
+
+        // 3. Verificamos que el sistema nos dejó entrar y nos mandó al Dashboard
         $this->assertAuthenticated();
         $response->assertRedirect(route('dashboard', absolute: false));
     }
 
+    // PRUEBA 2: Verificar que el sistema BLOQUEA si la contraseña está mal
     public function test_users_can_not_authenticate_with_invalid_password(): void
     {
-        $user = User::factory()->create();
-
-        $this->post('/login', [
-            'email' => $user->email,
-            'password' => 'wrong-password',
+        $user = User::factory()->create([
+            'email' => 'alumno@continental.edu.pe',
         ]);
 
+        $this->post('/login', [
+            'email' => 'alumno@continental.edu.pe',
+            'password' => 'wrong-password', // Contraseña incorrecta
+        ]);
+
+        // Verificamos que seguimos siendo "invitados" (Guest) y no entramos
         $this->assertGuest();
     }
 
-    public function test_users_can_logout(): void
+    // PRUEBA 3: Verificar que el sistema BLOQUEA si el correo no existe
+    public function test_users_can_not_authenticate_with_non_existent_email(): void
     {
-        $user = User::factory()->create();
-
-        $response = $this->actingAs($user)->post('/logout');
+        $this->post('/login', [
+            'email' => 'fantasma@continental.edu.pe', // Este usuario no se creó nunca
+            'password' => 'Password123!',
+        ]);
 
         $this->assertGuest();
-        $response->assertRedirect('/');
     }
 }

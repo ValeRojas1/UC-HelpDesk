@@ -40,16 +40,41 @@
                         </div>
                     </div>
 
+                    {{-- BLOQUE DE EVIDENCIA --}}
                     @if($ticket->attachment)
-                        <div class="mt-6">
-                            <p class="text-sm font-bold text-yellow-400 mb-2 uppercase">Evidencia Adjunta:</p>
-                            <a href="{{ asset('storage/' . $ticket->attachment) }}" target="_blank" class="inline-block hover:opacity-90 transition">
-                                <img src="{{ asset('storage/' . $ticket->attachment) }}" alt="Evidencia" class="rounded-lg shadow-lg border-2 border-purple-400 max-h-80">
-                            </a>
+                        <div class="mt-6 p-4 rounded-lg border border-purple-500 bg-purple-900/50">
+                            <h4 class="text-yellow-400 font-bold text-sm uppercase mb-3 flex items-center gap-2">
+                                📎 Evidencia Adjunta
+                            </h4>
+                            
+                            @php
+                                $extension = pathinfo($ticket->attachment, PATHINFO_EXTENSION);
+                            @endphp
+
+                            @if(in_array(strtolower($extension), ['jpg', 'jpeg', 'png', 'gif', 'webp']))
+                                {{-- VISOR DE IMAGEN (Corregido para puerto 8000) --}}
+                                <div class="flex justify-center bg-black/20 rounded-lg p-2">
+                                    {{-- Usamos asset() que detecta automáticamente tu servidor --}}
+                                    <a href="{{ asset('storage/' . $ticket->attachment) }}" target="_blank">
+                                        <img src="{{ asset('storage/' . $ticket->attachment) }}" 
+                                             class="max-h-96 rounded shadow-lg border-2 border-purple-400 hover:opacity-90 transition object-contain" 
+                                             alt="Evidencia del problema">
+                                    </a>
+                                </div>
+                                <p class="text-center text-xs text-gray-300 mt-2">Clic en la imagen para ver tamaño completo</p>
+                            @else
+                                {{-- BOTÓN DE DESCARGA --}}
+                                <a href="/UC-helpdesk/public/storage/{{ $ticket->attachment }}" target="_blank" 
+                                   class="inline-flex items-center px-4 py-2 bg-purple-700 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-purple-600">
+                                    📄 Descargar Archivo ({{ strtoupper($extension) }})
+                                </a>
+                            @endif
                         </div>
                     @endif
+
                 </div>
 
+                {{-- FORMULARIO DE ATENCIÓN --}}
                 @if(auth()->user()->role === 'technician')
                 
                     <form method="POST" action="{{ route('tickets.update', $ticket) }}" class="bg-white bg-opacity-5 p-6 rounded-lg border border-purple-700">
@@ -99,7 +124,7 @@
                         </a>
                     </div>
                 @endif
-                </div>
+            </div>
         </div>
     </div>
 </x-app-layout>

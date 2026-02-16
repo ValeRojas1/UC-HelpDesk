@@ -98,8 +98,8 @@
                                             </td>
 
                                             <td class="px-6 py-4 text-center align-middle">
-                                                <a href="{{ route('tickets.edit', $ticket) }}" 
-                                                   class="text-cyan-300 hover:text-white font-bold underline decoration-2 underline-offset-4 transition">
+                                                <a href="{{ route('tickets.show', $ticket) }}" 
+                                                class="text-cyan-300 hover:text-white font-bold underline decoration-2 underline-offset-4 transition">
                                                     VER DETALLES
                                                 </a>
                                             </td>

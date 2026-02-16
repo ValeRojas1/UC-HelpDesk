@@ -12,7 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('tickets', function (Blueprint $table) {
-            $table->string('location')->after('title'); // Guardará "Pabellón G - 304"
+            $table->unsignedTinyInteger('rating')->nullable(); // 1 a 5 estrellas
+            $table->text('feedback_comment')->nullable(); // Comentario opcional
         });
     }
 

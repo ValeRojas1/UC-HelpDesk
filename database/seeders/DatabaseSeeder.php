@@ -9,22 +9,23 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. TÉCNICO (Quien atiende los tickets)
-        User::factory()->create([
-            'name' => 'Soporte TI Campus',
-            'email' => 'soporte@continental.edu.pe', // <--- Aquí está el correo del mensaje
-            'password' => bcrypt('12345678'),
-            'role' => 'technician',
+        // 1. Creamos al Personal de Soporte (Técnico)
+        \App\Models\User::factory()->create([
+            'name' => 'Soporte Técnico UC',
+            'email' => 'soporte@continental.edu.pe',
+            'password' => bcrypt('Soporte123!'),
+            'role' => 'technician', // <--- Importante
         ]);
 
-        // 2. DOCENTE/EMPLEADO (Quien reporta los problemas)
-        User::factory()->create([
-            'name' => 'Docente Ingeniería',
-            'email' => 'docente@continental.edu.pe', // <--- Aquí está el otro correo
-            'password' => bcrypt('12345678'),
+        // 2. Creamos al Docente/Empleado (Creador de Tickets)
+        \App\Models\User::factory()->create([
+            'name' => 'Docente Prueba',
+            'email' => 'docente@continental.edu.pe',
+            'password' => bcrypt('Docente123!'),
             'role' => 'employee',
         ]);
         
-        // (Opcional) Crear tickets de prueba si quieres...
+        // 3. Opcional: Crear 5 tickets aleatorios para tener qué ver
+        // \App\Models\Ticket::factory(5)->create();
     }
 }

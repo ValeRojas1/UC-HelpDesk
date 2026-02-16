@@ -22,6 +22,9 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role', // <--- ¡AGREGA ESTA LÍNEA! Si no está, siempre será 'employee'
+        'location', // Si usas ubicación en el perfil
+        'avatar',   // Si usas fotos de perfil
     ];
 
     /**
@@ -43,10 +46,11 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'password' => 'hashed', // Laravel se encarga de hashear la contraseña
+            'name' => 'encrypted',  // <--- ESTA LÍNEA ES LA CLAVE. Encripta el nombre automáticamente.
         ];
     }
-
+    
     // Relación: Un usuario tiene muchos Tickets
     public function tickets()
     {

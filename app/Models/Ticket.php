@@ -9,27 +9,22 @@ class Ticket extends Model
 {
     use HasFactory;
 
-    // Estos son los campos que permitimos llenar desde un formulario
+    // ESTA ES LA PARTE CLAVE. SI FALTA 'attachment', NO SE GUARDA NADA.
     protected $fillable = [
         'title',
-        'location',    // <-- Lo agregamos hace poco
         'description',
-        'priority',
         'status',
-        'attachment',  // <-- ¡REVISA QUE ESTE ESTÉ AQUÍ!
+        'priority',
+        'location',
         'user_id',
-        'assigned_to',
+        'attachment', // <--- ¡ESTE CAMPO ES EL QUE FALTABA!
+        'rating',
+        'feedback_comment'
     ];
 
-    // Relación: Un ticket pertenece a un Usuario (Creador)
+    // Relación: Un ticket pertenece a un usuario
     public function user()
     {
         return $this->belongsTo(User::class);
-    }
-
-    // Relación: Un ticket pertenece a un Técnico (Asignado)
-    public function technician()
-    {
-        return $this->belongsTo(User::class, 'assigned_to');
     }
 }
